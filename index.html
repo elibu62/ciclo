@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Ciclo dell'Acqua - Cartone Animato Educativo</title>
+<style>
+body{margin:0;font-family:'Trebuchet MS',Arial;background:#87CEEB;overflow:hidden;transition:background 2s}
+#scene{position:relative;width:100vw;height:100vh}
+
+body.night{background:#0d1b3d}
+
+.sun{position:absolute;top:60px;right:90px;width:130px;height:130px;border-radius:50%;background:yellow;box-shadow:0 0 50px yellow;animation:spin 25s linear infinite}
+.moon{position:absolute;top:80px;right:110px;width:100px;height:100px;border-radius:50%;background:#eee;box-shadow:0 0 25px white;display:none}
+body.night .sun{display:none}
+body.night .moon{display:block}
+
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* montagne */
+.mountain{position:absolute;bottom:170px;width:0;height:0;border-left:160px solid transparent;border-right:160px solid transparent;border-bottom:230px solid #8d6e63}
+.m1{left:120px}
+.m2{left:320px;border-bottom-color:#6d4c41}
+
+/* neve cima */
+.snowcap{position:absolute;bottom:380px;width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:80px solid white}
+.s1{left:200px}
+.s2{left:400px}
+
+/* neve che cade */
+.snowflake{position:absolute;color:white;font-size:18px;animation:snowfall 6s linear}
+@keyframes snowfall{0%{transform:translateY(-20px)}100%{transform:translateY(400px);opacity:0}}
+
+/* alberi */
+.tree{position:absolute;bottom:170px;width:20px;height:90px;background:#6d4c41}
+.tree:after{content:"";position:absolute;bottom:55px;left:-35px;width:90px;height:90px;background:#2e7d32;border-radius:50%}
+.t1{left:520px}
+.t2{left:570px}
+
+/* fiume e mare */
+.river{position:absolute;bottom:140px;left:260px;width:420px;height:45px;background:#42a5f5;border-radius:25px}
+.sea{position:absolute;bottom:0;width:100%;height:160px;background:#1e88e5}
+
+/* pesci */
+.fish{position:absolute;font-size:22px;animation:swim 14s linear infinite}
+.fish.riverfish{bottom:150px}
+.fish.seafish{bottom:40px}
+
+@keyframes swim{0%{transform:translateX(-80px)}100%{transform:translateX(110vw)}}
+
+/* rana */
+.frog{position:absolute;bottom:170px;left:720px;font-size:30px;animation:hop 3s infinite}
+@keyframes hop{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+/* nuvole */
+.cloud{position:absolute;top:130px;left:-200px;width:200px;height:70px;background:white;border-radius:60px;animation:moveCloud 38s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:white;border-radius:50%}
+.cloud:before{width:90px;height:90px;top:-35px;left:35px}
+.cloud:after{width:100px;height:100px;top:-45px;left:90px}
+
+@keyframes moveCloud{0%{left:-200px}100%{left:110%}}
+
+/* pioggia */
+.drop{position:absolute;width:6px;height:14px;background:#3aa6ff;border-radius:50%;animation:rain 1.5s linear}
+@keyframes rain{0%{transform:translateY(0);opacity:1}100%{transform:translateY(330px);opacity:0}}
+
+/* vapore */
+.vapor{position:absolute;bottom:150px;width:8px;height:8px;background:white;border-radius:50%;opacity:.9;animation:evaporate 4s linear}
+@keyframes evaporate{0%{transform:translateY(0)}100%{transform:translateY(-210px);opacity:0}}
+
+.leafvapor{position:absolute;width:7px;height:7px;background:#c8e6c9;border-radius:50%;animation:evaporate 4s linear}
+
+/* fulmine */
+.lightning{position:absolute;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:40px solid yellow;filter:drop-shadow(0 0 6px yellow);animation:flash .35s linear}
+.lightning:after{content:"";position:absolute;left:-8px;top:30px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:35px solid yellow;transform:skewX(-20deg)}
+
+@keyframes flash{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
+
+/* arcobaleno */
+#rainbow{position:absolute;width:300px;height:150px;border-radius:300px 300px 0 0;background:linear-gradient(red,orange,yellow,green,blue,indigo,violet);top:120px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity 1s}
+
+/* personaggio */
+#walker{position:absolute;bottom:160px;font-size:50px}
+
+/* etichette */
+.label{position:absolute;background:white;padding:6px 10px;border-radius:10px;font-size:14px}
+#evap{bottom:180px;left:120px}
+#cond{top:80px;left:45%}
+#prec{top:210px;left:53%}
+#trans{bottom:210px;left:520px}
+
+/* controlli */
+#controls{position:absolute;top:10px;left:10px;background:white;padding:10px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+button{margin:4px;padding:7px 12px;font-size:14px;border:none;border-radius:6px;background:#e3f2fd;cursor:pointer}
+button:hover{background:#bbdefb}
+
+/* guida */
+#guide{position:absolute;bottom:180px;right:30px;text-align:center}
+#bubble{background:white;padding:12px;border-radius:12px;width:240px;margin-bottom:8px;font-size:14px;box-shadow:0 6px 15px rgba(0,0,0,.25)}
+#character{font-size:70px}
+
+/* quiz */
+#quiz{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:white;padding:20px;border-radius:14px;display:none;width:340px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+.option{background:#e3f2fd;margin:8px;padding:9px;border-radius:8px;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<div id="scene">
+
+<div class="sun"></div>
+<div class="moon"></div>
+
+<div class="mountain m1"></div>
+<div class="mountain m2"></div>
+<div class="snowcap s1"></div>
+<div class="snowcap s2"></div>
+
+<div class="tree t1"></div>
+<div class="tree t2"></div>
+
+<div class="river"></div>
+<div class="cloud" id="cloud"></div>
+<div class="sea"></div>
+
+<div id="rainbow"></div>
+
+<div class="fish riverfish">🐟</div>
+<div class="fish riverfish" style="animation-delay:4s">🐟</div>
+
+<div class="fish seafish">🐠</div>
+<div class="fish seafish" style="animation-delay:6s">🐠</div>
+
+<div class="frog">🐸</div>
+
+<div id="walker">🧍</div>
+
+<div class="label" id="evap">Evaporazione</div>
+<div class="label" id="cond">Condensazione</div>
+<div class="label" id="prec">Precipitazione</div>
+<div class="label" id="trans">Evapotraspirazione</div>
+
+<div id="controls">
+<button onclick="startCycle()">▶ Avvia</button>
+<button onclick="pauseCycle()">⏸ Pausa</button>
+<button onclick="spiega()">🔊 Spiegazione</button>
+<button onclick="toggleDayNight()">🌙 Giorno/Notte</button>
+<button onclick="storm()">⛈ Temporale</button>
+<button onclick="startSnow()">❄ Inverno</button>
+<button onclick="startQuiz()">🧠 Quiz</button>
+</div>
+
+<div id="guide">
+<div id="bubble">Ciao! Sono il professor Acqua! Segui il viaggio dell'acqua! 💧</div>
+<div id="character">🧑‍🔬</div>
+</div>
+
+<div id="quiz">
+<h3>Quiz del ciclo dell'acqua</h3>
+<p id="question"></p>
+<div id="options"></div>
+</div>
+
+</div>
+
+<script>
+const scene=document.getElementById('scene');
+let vaporInterval=null;
+let rainInterval=null;
+let treeInterval=null;
+let running=false;
+
+let walker=document.getElementById('walker');
+let walkPos=-60;
+
+function moveWalker(){
+if(!running) return;
+walkPos+=1;
+walker.style.left=walkPos+'px';
+
+if(walkPos===200) explainPhase("Evaporazione: il sole scalda l'acqua che sale nel cielo.");
+if(walkPos===500) explainPhase("Condensazione: il vapore forma le nuvole.");
+if(walkPos===800) explainPhase("Precipitazione: quando le nuvole sono piene cade la pioggia.");
+
+if(walkPos>window.innerWidth+60) walkPos=-60;
+}
+
+function explainPhase(t){document.getElementById('bubble').innerText=t}
+
+setInterval(moveWalker,40);
+
+function createVapor(){
+if(!running) return;
+let v=document.createElement('div');
+v.className='vapor';
+v.style.left=(100+Math.random()*300)+'px';
+scene.appendChild(v);
+setTimeout(()=>v.remove(),5000);
+}
+
+function createTreeVapor(){
+if(!running) return;
+let v=document.createElement('div');
+v.className='leafvapor';
+v.style.left=(520+Math.random()*80)+'px';
+v.style.bottom='230px';
+scene.appendChild(v);
+setTimeout(()=>v.remove(),5000);
+}
+
+function createRain(strength=1){
+if(!running) return;
+let cloud=document.getElementById('cloud');
+let rect=cloud.getBoundingClientRect();
+for(let i=0;i<strength;i++){
+let d=document.createElement('div');
+d.className='drop';
+d.style.left=(rect.left+Math.random()*150)+'px';
+d.style.top=(rect.bottom)+'px';
+scene.appendChild(d);
+setTimeout(()=>d.remove(),2000);
+}
+}
+
+function startCycle(){
+if(running) return;
+running=true;
+vaporInterval=setInterval(createVapor,400);
+rainInterval=setInterval(()=>createRain(1),220);
+treeInterval=setInterval(createTreeVapor,800);
+}
+
+function pauseCycle(){
+running=false;
+clearInterval(vaporInterval);
+clearInterval(rainInterval);
+clearInterval(treeInterval);
+}
+
+function toggleDayNight(){document.body.classList.toggle('night')}
+
+function storm(){
+rainInterval=setInterval(()=>createRain(4),120);
+
+for(let i=0;i<8;i++){
+setTimeout(()=>{
+let cloud=document.getElementById('cloud');
+let rect=cloud.getBoundingClientRect();
+let l=document.createElement('div');
+l.className='lightning';
+l.style.left=(rect.left+60+Math.random()*80)+'px';
+l.style.top=(rect.bottom-10)+'px';
+scene.appendChild(l);
+setTimeout(()=>l.remove(),400);
+},i*300);
+}
+
+setTimeout(showRainbow,3000);
+}
+
+function showRainbow(){
+let r=document.getElementById('rainbow');
+r.style.opacity=1;
+setTimeout(()=>{r.style.opacity=0},5000);
+}
+
+function startSnow(){
+for(let i=0;i<40;i++){
+let s=document.createElement('div');
+s.className='snowflake';
+s.innerText='❄';
+s.style.left=Math.random()*window.innerWidth+'px';
+scene.appendChild(s);
+setTimeout(()=>s.remove(),6000);
+}
+}
+
+function spiega(){
+let text="Il sole scalda mari e fiumi. L'acqua evapora e sale nel cielo. In alto si raffredda e forma le nuvole. Quando diventano pesanti cade la pioggia.";
+let u=new SpeechSynthesisUtterance(text);
+u.lang='it-IT';
+speechSynthesis.speak(u);
+document.getElementById('bubble').innerText=text;
+}
+
+const quiz=[
+{q:"Come si chiama quando l'acqua sale nel cielo?",options:["Evaporazione","Precipitazione","Tempesta"],correct:0},
+{q:"Le nuvole si formano grazie a?",options:["Vapore acqueo","Sabbia","Fumo"],correct:0},
+{q:"Quando cade la pioggia si chiama?",options:["Condensazione","Precipitazione","Evaporazione"],correct:1}
+];
+
+let qi=0;
+
+function startQuiz(){qi=0;document.getElementById('quiz').style.display='block';showQuestion()}
+
+function showQuestion(){
+let q=quiz[qi];
+document.getElementById('question').innerText=q.q;
+let optDiv=document.getElementById('options');
+optDiv.innerHTML='';
+q.options.forEach((opt,i)=>{
+let d=document.createElement('div');
+d.className='option';
+d.innerText=opt;
+d.onclick=()=>checkAnswer(i);
+optDiv.appendChild(d);
+});
+}
+
+function checkAnswer(i){
+if(i===quiz[qi].correct){
+alert("Corretto! 🎉");
+qi++;
+if(qi>=quiz.length){alert("Bravo! Hai finito il quiz!");document.getElementById('quiz').style.display='none'}
+else showQuestion()
+}else alert("Riprova!")
+}
+</script>
+</body>
+</html>
